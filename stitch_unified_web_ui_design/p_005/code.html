@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0d0d18",
+                        "secondary": "#d0bcff",
+                        "primary-container": "#8083ff",
+                        "surface": "#12121d",
+                        "surface-container": "#1f1e2a",
+                        "on-secondary": "#3c0091",
+                        "tertiary-container": "#00a74b",
+                        "outline": "#908fa0",
+                        "background": "#12121d",
+                        "text-primary": "#E8E8ED",
+                        "hover-overlay": "#252542",
+                        "surface-bright": "#383845",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "status-error": "#EF4444",
+                        "on-secondary-container": "#c4abff",
+                        "on-error": "#690005",
+                        "status-warning": "#F59E0B",
+                        "inverse-surface": "#e3e0f1",
+                        "on-primary-container": "#0d0096",
+                        "on-background": "#e3e0f1",
+                        "inverse-on-surface": "#302f3b",
+                        "primary": "#c0c1ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-container": "#571bc1",
+                        "surface-container-highest": "#343440",
+                        "surface-dim": "#12121d",
+                        "on-tertiary": "#003915",
+                        "tertiary": "#4ae176",
+                        "border-base": "#2D2D44",
+                        "on-tertiary-fixed": "#002109",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#494bd6",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary": "#1000a9",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "primary-fixed": "#e1e0ff",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1b1a26",
+                        "surface-container-high": "#292935",
+                        "on-tertiary-container": "#003111",
+                        "tertiary-fixed": "#6bff8f",
+                        "surface-variant": "#343440",
+                        "surface-tint": "#c0c1ff",
+                        "on-secondary-fixed": "#23005c",
+                        "card-bg": "#1A1A2E",
+                        "secondary-fixed": "#e9ddff",
+                        "outline-variant": "#464554",
+                        "text-secondary": "#A0A0B8",
+                        "on-surface": "#e3e0f1",
+                        "on-tertiary-fixed-variant": "#005321"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "space-3": "12px",
+                        "space-4": "16px",
+                        "space-6": "24px",
+                        "space-1": "4px",
+                        "space-12": "48px",
+                        "space-10": "40px",
+                        "space-2": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "code": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .animate-pulse-red {
+            animation: pulse-red 2s infinite;
+        }
+        .waveform-bar {
+            transition: height 0.1s ease;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(45, 45, 68, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-hidden">
+<!-- Mock Background: Dialogue Screen (SCREEN_2) -->
+<div class="fixed inset-0 z-0 opacity-40 blur-sm pointer-events-none">
+<!-- SideNavBar Mock -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low border-r border-outline-variant p-4 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary"></div>
+<span class="font-headline-md text-primary font-bold">SmartOffice AI</span>
+</div>
+<div class="flex-1 space-y-2">
+<div class="bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2">Today's Chat</div>
+<div class="text-on-surface-variant px-4 py-2">Project Alpha</div>
+</div>
+</aside>
+<!-- Chat Content Mock -->
+<main class="ml-[280px] p-10 flex flex-col gap-8">
+<div class="max-w-2xl bg-card-bg p-6 rounded-xl border border-border-base self-start">
+<p>你好！我是 SmartOffice AI。请问有什么我可以帮您的？</p>
+</div>
+<div class="max-w-2xl bg-secondary-container/20 text-primary-container p-6 rounded-xl border border-primary/20 self-end">
+<p>帮我分析一下 Project Alpha 的进度报告。</p>
+</div>
+</main>
+</div>
+<!-- P-005 Voice Input Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background/60 backdrop-blur-md transition-opacity duration-300" id="voice-overlay">
+<!-- Main Recording Panel -->
+<div class="glass-panel w-full max-w-md mx-4 rounded-[32px] p-8 shadow-2xl flex flex-col items-center gap-8 relative overflow-hidden">
+<!-- Ambient Glow -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-status-error/10 rounded-full blur-[100px]"></div>
+<!-- Status Indicator -->
+<div class="flex flex-col items-center gap-2">
+<span class="text-status-error font-headline-md font-bold tracking-widest uppercase text-xs">Recording</span>
+<span class="font-code text-headline-lg text-primary" id="timer">00:08</span>
+</div>
+<!-- Pulse Microphone -->
+<div class="relative">
+<div class="w-24 h-24 bg-status-error rounded-full flex items-center justify-center animate-pulse-red shadow-[0_0_30px_rgba(239,68,68,0.4)]">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<!-- Mini Pulsing Orbits -->
+<div class="absolute inset-0 border border-status-error/30 rounded-full animate-ping opacity-20"></div>
+</div>
+<!-- Waveform Visualization -->
+<div class="flex items-center justify-center gap-1.5 h-16 w-full" id="waveform">
+<!-- Dynamically generated bars via JS -->
+</div>
+<!-- Interaction Subtext -->
+<p class="text-on-surface-variant font-body-sm text-center px-8">
+                正在倾听您的指令... 请说出您想进行的操作或询问的问题。
+            </p>
+<!-- Action Buttons -->
+<div class="flex items-center gap-4 w-full">
+<button class="flex-1 h-14 rounded-2xl bg-surface-container-highest text-on-surface-variant font-button hover:bg-hover-overlay active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">close</span>
+                    取消
+                </button>
+<button class="flex-1 h-14 rounded-2xl bg-primary text-on-primary font-button hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">send</span>
+                    发送
+                </button>
+</div>
+</div>
+<!-- Floating Atmosphere (Visual Decoration) -->
+<div class="absolute bottom-12 left-12 opacity-50 hidden md:block">
+<div class="flex items-center gap-3 text-on-surface-variant/40">
+<span class="material-symbols-outlined">auto_graph</span>
+<span class="text-xs font-code">BITRATE: 128KBPS / PCM</span>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell (From JSON Guidance - Contextual Suppression Check: Active for main flow) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px] rounded-full bg-surface-container-high/90 backdrop-blur-md border border-outline-variant shadow-2xl flex justify-between items-center px-4 py-2 z-50">
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90 duration-200">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="bg-primary text-on-primary rounded-full p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90 duration-200">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90 duration-200">
+<span class="material-symbols-outlined">send</span>
+</button>
+</nav>
+<script>
+        // Waveform Generator
+        const waveformContainer = document.getElementById('waveform');
+        const barCount = 32;
+        const bars = [];
+
+        for (let i = 0; i < barCount; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'waveform-bar w-1 bg-primary/40 rounded-full';
+            // Symmetrical distribution
+            const initialHeight = Math.random() * 20 + 5;
+            bar.style.height = `${initialHeight}px`;
+            waveformContainer.appendChild(bar);
+            bars.push(bar);
+        }
+
+        // Animation Loop for Waveform
+        function animateWaveform() {
+            bars.forEach((bar, index) => {
+                // Create a dynamic "sine-like" wave mixed with noise
+                const time = Date.now() / 150;
+                const baseHeight = Math.sin(time + index * 0.2) * 20 + 30;
+                const noise = Math.random() * 15;
+                const finalHeight = Math.max(8, baseHeight + noise);
+                
+                // Dim the edges
+                const distanceCenter = Math.abs(index - barCount / 2) / (barCount / 2);
+                const opacity = 1 - distanceCenter * 0.8;
+                const heightScale = 1 - distanceCenter * 0.5;
+
+                bar.style.height = `${finalHeight * heightScale}px`;
+                bar.style.opacity = opacity;
+                
+                // Change color based on height
+                if (finalHeight > 45) {
+                    bar.style.backgroundColor = 'var(--tw-colors-status-error)';
+                } else {
+                    bar.style.backgroundColor = 'var(--tw-colors-primary)';
+                }
+            });
+            requestAnimationFrame(animateWaveform);
+        }
+
+        animateWaveform();
+
+        // Simple Timer Logic
+        let seconds = 8;
+        const timerElement = document.getElementById('timer');
+        setInterval(() => {
+            seconds++;
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            timerElement.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+        // Interaction Mock
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const overlay = document.getElementById('voice-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

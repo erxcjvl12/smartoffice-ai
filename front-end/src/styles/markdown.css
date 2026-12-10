@@ -1,0 +1,288 @@
+/* SmartOffice AI — AI 消息 Markdown 渲染样式
+ * 规范 4.2 AI 消息气泡中 Markdown 渲染规格
+ */
+
+.md-content {
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  word-wrap: break-word;
+}
+
+.md-content > * + * {
+  margin-top: var(--space-3);
+}
+
+/* 标题 */
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-2);
+}
+
+.md-content h1 { font-size: 18px; }
+.md-content h2 { font-size: 16px; }
+.md-content h3 { font-size: 14px; }
+.md-content h4 { font-size: 14px; font-weight: 600; }
+
+/* 段落 */
+.md-content p {
+  margin: 0;
+}
+
+/* 加粗 */
+.md-content strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 斜体 */
+.md-content em {
+  font-style: italic;
+}
+
+/* 列表 */
+.md-content ul,
+.md-content ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.md-content ul {
+  list-style: none;
+}
+
+.md-content ul li {
+  position: relative;
+  margin: 4px 0;
+}
+
+.md-content ul li::before {
+  content: '•';
+  position: absolute;
+  left: -16px;
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.md-content ol {
+  list-style: decimal;
+}
+
+.md-content ol li {
+  margin: 4px 0;
+}
+
+/* 行内代码 */
+.md-content code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  word-break: break-word;
+}
+
+/* 代码块 */
+.md-content pre {
+  background: var(--bg-page);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  margin: 12px 0 0 0;
+  overflow: hidden;
+}
+
+.md-content pre .code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 var(--space-4);
+  background: var(--bg-hover);
+  border-bottom: 1px solid var(--border-base);
+}
+
+.md-content pre .code-lang {
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.md-content pre .code-copy {
+  font-size: var(--fs-body-sm);
+  color: var(--text-link);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.md-content pre .code-copy:hover {
+  background: var(--bg-selected);
+  text-decoration: underline;
+}
+
+.md-content pre code {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: var(--fs-code);
+  line-height: var(--lh-code);
+  color: var(--text-primary);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.md-content pre .code-body {
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+/* 引用 */
+.md-content blockquote {
+  border-left: 4px solid var(--brand-primary);
+  background: var(--bg-brand-soft);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* 表格 */
+.md-content .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  margin: var(--space-3) 0;
+}
+
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+
+.md-content thead {
+  background: var(--bg-hover);
+}
+
+.md-content th,
+.md-content td {
+  padding: 10px var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--border-base);
+}
+
+.md-content th {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.md-content tbody tr {
+  transition: background var(--dur-fast);
+}
+
+.md-content tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.md-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 链接 */
+.md-content a {
+  color: var(--text-link);
+  font-weight: 500;
+}
+
+.md-content a:hover {
+  text-decoration: underline;
+}
+
+/* 分隔线 */
+.md-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-base);
+  margin: var(--space-4) 0;
+}
+
+/* 删除线 */
+.md-content del {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+/* 任务列表 */
+.md-content input[type='checkbox'] {
+  margin-right: 6px;
+  accent-color: var(--brand-primary);
+}
+
+/* ========== 思维链样式（深度模式） ========== */
+.thinking-chain {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.thinking-chain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.thinking-chain-header .label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-think);
+  font-weight: 600;
+}
+
+.thinking-chain-header .toggle {
+  color: var(--text-link);
+  font-size: var(--fs-body-sm);
+}
+
+.thinking-chain-body {
+  font-family: var(--font-mono);
+  font-size: var(--fs-code);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: var(--space-3);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.thinking-chain-body .step {
+  color: var(--text-link);
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.thinking-chain-body .conclusion {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.thinking-chain-body .verified::after {
+  content: ' ✓';
+  color: var(--text-success);
+  font-weight: 600;
+}

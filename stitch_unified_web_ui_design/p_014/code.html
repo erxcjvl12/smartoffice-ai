@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOffice AI - Edit Model Configuration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["inter"],
+                    "code": ["jetbrainsMono"],
+                    "button": ["inter"],
+                    "body-sm": ["inter"],
+                    "body-md": ["inter"],
+                    "headline-md": ["inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #8083ff 0%, #571bc1 100%);
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #2D2D44;
+            height: 6px;
+            border-radius: 3px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #c0c1ff;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(192, 193, 255, 0.4);
+        }
+        .modal-blur {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center p-4">
+<!-- Background Mockup of Screen 13 -->
+<div class="fixed inset-0 z-0 opacity-40 pointer-events-none overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-10 max-w-7xl mx-auto">
+<!-- Simulated Model Cards -->
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+<div class="bg-card-bg border border-outline-variant p-6 rounded-xl h-48"></div>
+</div>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/60 modal-blur z-40"></div>
+<!-- Modal Container (P-014) -->
+<div class="relative z-50 w-full max-w-[560px] bg-card-bg rounded-xl border border-outline-variant shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col max-h-[921px]">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-text-primary">编辑模型配置</h2>
+<button class="text-on-surface-variant hover:bg-hover-overlay p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="p-6 overflow-y-auto space-y-6">
+<!-- Basic Info Section -->
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<label class="font-body-md text-on-surface-variant">模型显示名称</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-text-primary focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-text-secondary font-body-md" placeholder="例如：GPT-4o Pro" type="text" value="GPT-4 Turbo - Production"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-body-md text-on-surface-variant">模型提供商</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-text-primary focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all appearance-none font-body-md cursor-pointer">
+<option>OpenAI</option>
+<option>Anthropic</option>
+<option>Google Gemini</option>
+<option>Mistral AI</option>
+<option>Azure OpenAI</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- API Configuration -->
+<div class="space-y-4 pt-2 border-t border-outline-variant/30">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-body-md text-on-surface-variant">API Key</label>
+<span class="text-tertiary font-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+                            已加密存储
+                        </span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-text-primary focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-code" id="api-key-input" type="password" value="sk-proj-****************************************"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleVisibility()">
+<span class="material-symbols-outlined" id="visibility-icon">visibility_off</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<p class="font-body-sm text-text-secondary max-w-[300px]">测试连接以验证您的 API Key 是否有效。这不会扣除任何额度。</p>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-lg text-text-primary font-button hover:bg-hover-overlay transition-all active:scale-95" id="test-btn">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+                        测试连接
+                    </button>
+</div>
+<!-- Success Message (Hidden by default) -->
+<div class="hidden flex items-center gap-2 text-tertiary bg-tertiary-container/10 p-3 rounded-lg border border-tertiary/20" id="test-success">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-body-md">连接成功：延迟 142ms</span>
+</div>
+</div>
+<!-- Advanced Parameters -->
+<div class="space-y-6 pt-2 border-t border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">settings_input_component</span>
+                    高级参数
+                </h3>
+<div class="space-y-8">
+<!-- Temperature Slider -->
+<div class="space-y-3">
+<div class="flex justify-between">
+<label class="font-body-md text-on-surface-variant">Temperature (随机性)</label>
+<span class="font-code text-primary bg-primary/10 px-2 rounded">0.70</span>
+</div>
+<input class="w-full appearance-none bg-transparent cursor-pointer" max="2" min="0" step="0.1" type="range" value="0.7"/>
+<div class="flex justify-between text-[10px] text-text-secondary uppercase tracking-wider font-bold">
+<span>精准 (Precise)</span>
+<span>中性 (Balanced)</span>
+<span>创意 (Creative)</span>
+</div>
+</div>
+<!-- Max Tokens Slider -->
+<div class="space-y-3">
+<div class="flex justify-between">
+<label class="font-body-md text-on-surface-variant">Max Tokens (最大长度)</label>
+<span class="font-code text-primary bg-primary/10 px-2 rounded">4,096</span>
+</div>
+<input class="w-full appearance-none bg-transparent cursor-pointer" max="16384" min="256" step="256" type="range" value="4096"/>
+</div>
+</div>
+<!-- Toggle Options -->
+<div class="grid grid-cols-2 gap-4">
+<label class="flex items-center gap-3 p-3 bg-surface-container-low border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all">
+<input checked="" class="w-5 h-5 rounded border-outline-variant bg-surface text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary">流式输出</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-surface-container-low border border-outline-variant rounded-xl cursor-pointer hover:border-primary/50 transition-all">
+<input class="w-5 h-5 rounded border-outline-variant bg-surface text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary">搜索增强</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 border-t border-outline-variant flex items-center justify-end gap-4 bg-surface-container-low/50">
+<button class="px-6 py-3 text-on-surface-variant font-button hover:text-text-primary transition-colors active:scale-95">
+                取消
+            </button>
+<button class="brand-gradient px-8 py-3 rounded-xl text-white font-button shadow-lg hover:brightness-110 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                保存配置
+            </button>
+</div>
+</div>
+<script>
+        function toggleVisibility() {
+            const input = document.getElementById('api-key-input');
+            const icon = document.getElementById('visibility-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility_off';
+            }
+        }
+
+        const testBtn = document.getElementById('test-btn');
+        const successMsg = document.getElementById('test-success');
+
+        testBtn.addEventListener('click', () => {
+            testBtn.innerHTML = `<span class="animate-spin material-symbols-outlined text-[18px]">sync</span> 测试中...`;
+            testBtn.disabled = true;
+            
+            setTimeout(() => {
+                testBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">bolt</span> 测试连接`;
+                testBtn.disabled = false;
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        });
+
+        // Background Animation (Simulating atmospheric glow)
+        const canvas = document.createElement('canvas');
+        document.body.prepend(canvas);
+        canvas.className = 'fixed inset-0 pointer-events-none opacity-20';
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = '#c0c1ff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = Array.from({ length: 50 }, () => new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body></html>

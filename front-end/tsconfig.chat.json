@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": ["env.d.ts", "src/api/chat.ts", "src/stores/chat.ts", "src/stores/model.ts"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.chat.tsbuildinfo"
+  }
+}

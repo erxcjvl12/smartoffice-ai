@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOffice AI - Image Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "code": ["JetBrains Mono"],
+                    "button": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 45, 68, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2D2D44;
+            border-radius: 10px;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant shadow-sm flex justify-between items-center h-16 px-6">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">SmartOffice AI</span>
+<nav class="hidden md:flex gap-6 ml-8">
+<a class="text-on-surface-variant font-body-md hover:bg-hover-overlay transition-colors px-2 py-1 rounded" href="#">快速模式</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">深度模式</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-hover-overlay rounded-full transition-colors">search</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-hover-overlay rounded-full transition-colors">notifications</span>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a corporate user for a profile avatar. The lighting is clean and cinematic, with a soft cool-toned background. The user has a confident and friendly expression, fitting for a premium high-tech enterprise application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTpl4YwTdHhUbEyRgWxamX7XVw1dqbApUKyEAU2zQZk97I-cFpHO-oIP1Oo-kkPgAxQ2N6DB8tpI2RtgjUwo5VZYkxuIom_8v0g85IIa1PTQ1PB_OhRAABGd9f4YsBM1YVg5ftn0O8uyzxWXPPPUaK4jwVi4wOaRZxeEjID_iX3I_LJ21Uaato-s-q9RAPqdFl_J22z0syQHsXyj096O4wGG3jpzgOZzDi8f-yLrxPf2Dl1kikt0GM_UCUrR4XqJnYyc-nc-5pLpo"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell (Left) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-40 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-6 pt-20">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-on-surface font-headline-md text-headline-md">SmartOffice AI</h1>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Intelligent Assistant</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container rounded-xl py-3 px-4 font-button text-button flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+        新建对话
+    </button>
+<div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1">
+<div class="text-on-surface-variant text-body-sm font-bold px-4 mb-2 uppercase tracking-wider">最近对话</div>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2 border-l-4 border-tertiary active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="truncate font-body-md text-body-md">今日对话</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined text-secondary">history</span>
+<span class="truncate font-body-md text-body-md">阿尔法项目</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined text-secondary">history</span>
+<span class="truncate font-body-md text-body-md">周会同步</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined text-secondary">history</span>
+<span class="truncate font-body-md text-body-md">草拟环节</span>
+</a>
+</div>
+<div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md text-body-md">文档库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">image</span>
+<span class="font-body-md text-body-md">图片库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">设置</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] mr-[320px] pt-16 h-screen flex flex-col relative overflow-hidden">
+<!-- Chat History Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6 pb-32">
+<!-- User Message: Uploaded Chart -->
+<div class="flex flex-col items-end gap-2 max-w-[85%] ml-auto">
+<div class="bg-primary-container text-on-primary-container p-4 rounded-2xl rounded-tr-none shadow-[0_2px_8px_rgba(99,102,241,0.2)]">
+<p class="font-body-md text-body-md mb-3">请帮我分析这张2023年Q4业务增长图表，提取核心趋势和潜在风险点。</p>
+<div class="rounded-xl overflow-hidden border border-on-primary-container/20 aspect-video w-full bg-surface-container-low relative">
+<img class="w-full h-full object-cover" data-alt="A complex business data visualization dashboard showing multiple trend lines, bar charts, and circular progress indicators. The chart utilizes a futuristic cyber-professional aesthetic with deep indigo, vibrant emerald green, and sharp white text. High contrast and clean geometric shapes define the 2023 Q4 quarterly growth report." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsMo30pDT2F7y_XmBOPHkcCJOxrXsjMoN9CCGn1gzPtSCZzRzUFl_reU8hKMeLfTArrqDEbfTGYYBBZp2ex9fd8YOY-mQmTNcBQk2PIAJ2Z5AZDJ8cL48UAxQHolWSRaoDgPwWQgbkme2fe8254ZT1yOW8JPX-KeAMfWR5CKBx9_MKrapWygWx-05B5UygLmSxKXH31NOLDYLXGZBr4wdKdmMf1Y1ldEglS2wOB6MM2VzZ3iqGOy5Xd4-zSPg2A4LmdwYPhUfv4kQ"/>
+</div>
+</div>
+<span class="text-on-surface-variant text-[10px] uppercase font-bold px-2">10:42 AM · Sent</span>
+</div>
+<!-- AI Response: Detailed Analysis -->
+<div class="flex gap-4 max-w-[90%]">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<div class="bg-card-bg border border-border-base p-6 rounded-2xl rounded-tl-none space-y-4">
+<div class="flex items-center gap-3 pb-2 border-b border-outline-variant">
+<span class="material-symbols-outlined text-tertiary">insights</span>
+<span class="font-headline-md text-headline-md text-primary">通义Qwen-VL-Max 深度分析报告</span>
+</div>
+<!-- Analysis Structure -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<h3 class="text-tertiary font-bold font-body-md flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-sm">trending_up</span> 核心趋势
+                            </h3>
+<ul class="text-on-surface-variant text-body-sm space-y-2 list-disc list-inside">
+<li>Q4 整体营收同比增长 24.5%，达到历史新高。</li>
+<li>云计算服务线在 11 月出现爆发式增长，环比上升 18%。</li>
+<li>用户活跃度 (DAU) 保持稳定，平均在线时长提升 12 分钟。</li>
+</ul>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<h3 class="text-status-error font-bold font-body-md flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-sm">warning</span> 潜在风险
+                            </h3>
+<ul class="text-on-surface-variant text-body-sm space-y-2 list-disc list-inside">
+<li>获客成本 (CAC) 在 12 月异常上涨，需关注营销渠道效率。</li>
+<li>传统硬件模块增长停滞，市场占有率面临竞品压力。</li>
+<li>供应链响应时间延长，可能影响 Q1 的交付计划。</li>
+</ul>
+</div>
+</div>
+<!-- Data Table Extraction (Bento Grid Style) -->
+<div class="bg-surface-container-highest/50 p-4 rounded-xl">
+<div class="text-on-surface font-bold text-body-sm mb-3">关键指标提取 (OCR)</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="bg-surface py-2 px-1 rounded border border-outline-variant">
+<div class="text-[10px] text-secondary">总计 (USD)</div>
+<div class="font-code text-primary">$4.2M</div>
+</div>
+<div class="bg-surface py-2 px-1 rounded border border-outline-variant">
+<div class="text-[10px] text-secondary">转化率</div>
+<div class="font-code text-primary">8.42%</div>
+</div>
+<div class="bg-surface py-2 px-1 rounded border border-outline-variant">
+<div class="text-[10px] text-secondary">流失率</div>
+<div class="font-code text-status-error">1.2% ↑</div>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-md leading-relaxed">
+                        基于上述分析，建议在下个季度优化移动端支付链路，并考虑对老客户进行二次触达以对冲 CAC 上涨带来的压力。需要我为您生成具体的优化路线图吗？
+                    </p>
+<!-- Thinking state micro-interaction -->
+<div class="flex items-center gap-2 text-primary/60 text-xs font-body-sm italic pt-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                        正在生成后续建议建议...
+                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Input Bar (BottomNavBar Anchor) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px] z-50">
+<div class="glass-panel rounded-full border border-outline-variant shadow-2xl flex items-center px-4 py-2 gap-2">
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline font-body-md py-3" placeholder="询问有关图表的更多细节..." type="text"/>
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-primary text-on-primary rounded-full p-3 active:scale-95 duration-200 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Side Panel (Right): Image Gallery Grid -->
+<aside class="fixed right-0 top-0 h-full w-[320px] bg-surface-container border-l border-outline-variant z-40 pt-20 px-6 flex flex-col gap-6">
+<div>
+<h2 class="text-on-surface font-headline-md text-headline-md mb-1">图片库</h2>
+<p class="text-on-surface-variant text-body-sm">最近对话中处理的视觉资料</p>
+</div>
+<!-- Recent Images Grid (Bento Style) -->
+<div class="grid grid-cols-2 gap-3 overflow-y-auto custom-scrollbar flex-1 pb-10">
+<!-- Grid Item 1 -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border border-outline-variant cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A clean, minimalist white product package for a premium tech gadget. The lighting is soft and directional, creating elegant shadows on a dark mahogany wooden surface. Corporate branding is visible but subtle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRqHmVYohit9ZwvIDNSz9TV82f47gmXyowAbjtOJ5Eh-fb877h2zg_irxqNvGF5aMAidxCRBrp5M1lo_pZ__gg7SPGZ57OHq9R4F5HA6td9-0alT10sBpJjQSoSXoSzSBEJjB_8PcO_8xIUG12MKkfXXkciIQ3tw7GVI6AYv43M4QFuQ0lXZ2H12R3jMPuCkEIq2UxOUXDvcRTtNy8q3fxHnlwh8YInJs4WQd97DgXZNuB79yfyqW4Ig-SCkneJBQ2aJ5bUydQzlc"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">visibility</span>
+</div>
+</div>
+<!-- Grid Item 2 (Active/Current) -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border-2 border-primary cursor-pointer ring-4 ring-primary/10">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a complex circuit board with glowing blue neon traces and microchips. The aesthetic is extremely high-tech and cybernetic, with shallow depth of field focusing on a central AI processor unit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBn-y7O65lYgHIadWEEwxJ__aH1CvcWrNRZXlVNwPuRjZY4rdQLdPTa7K57JEEAdw55x-XXnj8IvNluhuQ3aC-ldBVt2bObZ50KGA5e_ZNfnbrjs71701IXBrw7WnBQRjOQkfK-5mKzu5SdfKLsHRmucWz3oLIH3NK5DjXy5N004EbEBA4nQPOvWaHBUIW71D55xZmpM3D0FAZli3ioXZmYclSEgDbueSNwzoJPRr0OdzipQR9odbEO0pO-yfj1MG9wQR3NT7OKEA"/>
+<div class="absolute top-2 right-2 bg-primary text-on-primary text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase">Current</div>
+</div>
+<!-- Grid Item 3 -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border border-outline-variant cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An architectural blueprint displayed on a large glass touchscreen table. The blueprint glows with light blue lines against a dark background, showing a modern office floor plan with integrated botanical spaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsbP-aiq3QYin7_fEZc21SsIMvey--SjT2yc-WdPn9tnXo2Zqse7QOJK4cOFI4ONdx1rPOBrbthO22f7xDKVSWoJaszM0sXPb3MudQUp7xe24WPk7c_x2sevBn-mAQ5zqgDyGyLzQe8bGO08BTe8JMen_iDii1Kb_5-sRcQLEaHdbUGWmb47iWAq9x7ENKlhYSauN_dZYLjpZEqfBWhQxwwSpD6fzIyont_xiVTx3SZ4ZifDZIaw-teSv-fiwLv6P8ujOWCDjlkD4"/>
+</div>
+<!-- Grid Item 4 -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border border-outline-variant cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A hand-drawn whiteboard sketch of a startup's organizational chart. The sketch is captured with high resolution, showing clear handwritten notes and arrows connecting different departments like Engineering, Product, and Sales." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC45l-snNUNkh5sre4Lgq6Vm5sRn5ZfbwhI6YkIZK8d2yA20ERsJy8G_8tfUoXdmB30Fm8tlTAIq9FATYntNKDZrOPLPPgbZ2NftRTiBULY5u0pvYujiCkXcoYexHtVDXvJiB3QOv8zfMWlaS_se_Z4b0dlnjnXlCSGawhg9sFWPjSU1fqNGqP9Ab_jxMEU8U9bND5Y-_hlmeDpksS18nyt-TL0SVIc9TWX4xMQSAXZFCfDewaOAhWfMd3SLggfMRlngswLy5g38cc"/>
+</div>
+<!-- Grid Item 5 -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border border-outline-variant cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A 3D isometric view of a data center corridor with rows of server racks. The lighting is dominated by cooling blue and emergency red LEDs, creating a sense of powerful computing infrastructure and deep storage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWX_BSoIbmKtGxNDcJ7qj8PJiQXZE57Fa1hesJFoai4oYFJ9WLRv4gKrN2X4mh_jLc8zt47-GRGt1qspKOkFDqtxfLLAlRkPn4CzfYT-oofmiImrlwRw28sMdC0kukfrsfx-X1fzJXJ3Y7TxQMi5lgC6Cq7yOLSP0uRlMztZb3oGNm3GLVYE4sz7b20Nkv5L2CKkloURqyjJvJB7H5HV5G1agEKc1QZnA8sUtc-146pR_rTj8dZ7-NhXmBQu-n9uezZ0XfsVFi9l4"/>
+</div>
+<!-- Grid Item 6 -->
+<div class="group relative aspect-square rounded-xl overflow-hidden border border-outline-variant cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-altitude satellite photograph showing a dense urban grid at night. City lights create a golden network pattern against the deep velvet black of the earth's surface. Modern and global perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdt9CX2NxYcPC4wuYixIboU0xUwkAeupsYjNQ-6UE7Llo175_oWO64d0kBgWOLRBDmvmBgD0fCHZs8J7vF0BXg31nuyD1zgJhBlojWMRzXBtHB_iVHCMbAqnBDJZ6_kgKQEAzpFDXRbSSj6diiCKKwMRjpBpbBOSuqS1hPfgYQ37sbLZ89NtRFmzizUc2RRIHZhOMl2TXvvfTPcs8iv1NElx12B3mIZecxqo1NBKSMHwI98YuJ83WcrTQPOHs8Ic0wsLq9cG_nV6k"/>
+</div>
+</div>
+<!-- Right Panel Footer Action -->
+<div class="pb-6">
+<button class="w-full glass-panel hover:bg-hover-overlay text-on-surface-variant rounded-xl py-3 flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+<span class="text-button font-button">导出分析报告</span>
+</button>
+</div>
+</aside>
+<!-- Visual Atmosphere: Subtle background shader effect -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-30">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-tertiary/5 blur-[100px] rounded-full"></div>
+</div>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.96)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Simulating the analysis 'streaming' effect for the UI
+        const reportItems = document.querySelectorAll('.analysis-item');
+        reportItems.forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(10px)';
+            item.style.transition = `all 0.5s ease-out ${index * 0.2}s`;
+            
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body></html>

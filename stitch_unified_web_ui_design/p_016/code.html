@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "code": ["JetBrains Mono"],
+                    "button": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F0F1A;
+            color: #E8E8ED;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(45, 45, 68, 0.5);
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+        .brand-gradient:hover {
+            filter: brightness(1.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant shadow-sm flex justify-between items-center h-16 px-6">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">SmartOffice AI</span>
+<nav class="hidden md:flex ml-8 gap-6">
+<a class="text-on-surface-variant font-body-md hover:bg-hover-overlay transition-colors px-2 py-1 rounded" href="#">快速模式</a>
+<a class="text-on-surface-variant font-body-md hover:bg-hover-overlay transition-colors px-2 py-1 rounded" href="#">深度模式</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-1.5 text-body-md w-64 focus:ring-2 focus:ring-primary/20 placeholder:text-outline/50 transition-all" placeholder="Search settings..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-hover-overlay p-2 rounded-full transition-all active:scale-95">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution profile portrait of a modern office worker in a high-tech minimalist studio setting. The lighting is soft and cinematic with cool blue and violet tones reflecting the cyber-professional brand identity of SmartOffice AI. The background is a clean, dark gradient of midnight navy and deep charcoal, matching the sleek interface aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr5Nt4cXNN-nxilM7Gi9Z4SSf6QIhCNwunpmL9BY-jR3Zc_sZSKIgTzGa1YzIE0C3go67mCVWk9SAo6SiPBjXzs4zhL3kr1qKyhPZg6M1kStMr9UTzTvqtlSJr27m9_2XsOw08tCsYxRI3nVzojIMusrNi1vyv3Eo7EYLp4xFmebhYHba-hJaKjRU5rZrjFB-hKh08qtl9ed6o2Bl1p3E4_Yk0EWBVsnEzXlNFt1qehTsZEFgnx78VwU6YrGyWlHFJraDhZwQ4s_0"/>
+</div>
+</div>
+</header>
+<div class="pt-16 flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[280px] z-40 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-6">
+<div class="flex flex-col gap-2">
+<div class="text-body-sm font-semibold text-outline px-4 uppercase tracking-wider">账户设置</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2 border-l-4 border-tertiary transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md text-body-md">个人中心</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md text-body-md">安全设置</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-body-md text-body-md">通知设置</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">账单信息</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<div class="text-body-sm font-semibold text-outline px-4 uppercase tracking-wider">支持</div>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">帮助中心</span>
+</a>
+<a class="flex items-center gap-3 text-status-error/80 hover:bg-status-error/10 rounded-lg px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">退出登录</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] flex-1 p-space-10 max-w-[1200px] w-full mx-auto">
+<div class="mb-space-6">
+<h1 class="font-headline-lg text-headline-lg text-text-primary">个人设置</h1>
+<p class="text-text-secondary font-body-md">管理您的个人信息和账户偏好。</p>
+</div>
+<!-- Profile Settings Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Avatar and Quick Stats -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<div class="card-bg rounded-xl border border-border-base p-6 flex flex-col items-center text-center">
+<div class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/10 transition-all group-hover:border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A detailed close-up portrait of a user profile picture featuring a stylized, high-quality digital avatar. The person has a friendly expression and is set against a vibrant, soft-focus background of indigo and purple light bokeh. The aesthetic is clean and professional, matching a modern tech-focused corporate identity with sharp focus and cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi3z-zvlm9A7aUSt2G3q1UbdgNEW9Lukm4t8GQyIMmxV2YEy5iC67WcfB3NEHfz-dL4a_0uNQUxA0gD3IaY09-iFbuW5lTC0rSlroMkcbO2HFscpyBy5dNu6Xx0IYsz-bhlP9vlxtEcgZZwY3sKpTOAqGUWQhjQSQc-WRXxj0wQ_CUHXVoE2svZdqbO_rhDGWG4uOzDst63jDZ40m2_3uM81oz8q4GmjHmwGH7f9g2auUq8wS53TK_1fOJATmPVFTDf2AK520CbMo"/>
+</div>
+<div class="absolute inset-0 flex items-center justify-center bg-surface/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-text-primary text-3xl">photo_camera</span>
+</div>
+</div>
+<h2 class="mt-4 font-headline-md text-headline-md">Alex Chen</h2>
+<p class="text-text-secondary text-body-sm">Lead Product Designer</p>
+<button class="mt-6 w-full py-2 bg-surface-container-highest hover:bg-hover-overlay border border-outline-variant rounded-lg font-button text-button transition-all">修改头像</button>
+</div>
+<div class="card-bg rounded-xl border border-border-base p-6">
+<h3 class="text-text-primary font-headline-md mb-4">账户状态</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-text-secondary text-body-md">安全级别</span>
+<span class="text-tertiary font-bold text-body-sm">高</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[85%]"></div>
+</div>
+<p class="text-body-sm text-text-secondary italic">您的账户已通过双因素身份验证(2FA)和最近活动跟踪得到良好保护。</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Detail Forms -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- General Information -->
+<div class="card-bg rounded-xl border border-border-base p-space-6">
+<h3 class="text-text-primary font-headline-md mb-6">基本信息</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-4">
+<div class="flex flex-col gap-2">
+<label class="text-body-sm text-text-secondary ml-1">用户名</label>
+<input class="bg-surface-container-high border border-outline-variant rounded-xl p-space-3 text-text-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" type="text" value="alex_chen_design"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-body-sm text-text-secondary ml-1">全名</label>
+<input class="bg-surface-container-high border border-outline-variant rounded-xl p-space-3 text-text-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" type="text" value="Alex Chen"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-body-sm text-text-secondary ml-1">电子邮箱</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-high border border-outline-variant rounded-xl p-space-3 text-text-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" type="email" value="alex.chen@smartoffice.ai"/>
+<button class="px-4 bg-tertiary-container/20 text-tertiary text-body-sm rounded-xl font-medium border border-tertiary/30">已验证</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-body-sm text-text-secondary ml-1">电话号码</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-high border border-outline-variant rounded-xl p-space-3 text-text-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" type="tel" value="+1 (555) 000-1234"/>
+<button class="px-4 py-2 text-primary font-button border border-primary/20 rounded-xl hover:bg-primary/5 transition-all">修改</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Password & Security Card -->
+<div class="card-bg rounded-xl border border-border-base p-space-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-text-primary font-headline-md">安全凭证</h3>
+<span class="text-body-sm text-text-secondary">上次更新于3个月前</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">lock</span>
+<div>
+<div class="text-text-primary font-body-md font-semibold">登录密码</div>
+<div class="text-text-secondary text-body-sm">修改您的账户密码</div>
+</div>
+</div>
+<button class="material-symbols-outlined text-text-secondary hover:text-primary transition-colors">chevron_right</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">fingerprint</span>
+<div>
+<div class="text-text-primary font-body-md font-semibold">生物识别登录</div>
+<div class="text-text-secondary text-body-sm">使用指纹快速安全地访问</div>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex justify-end gap-4 mt-4">
+<button class="px-8 py-3 bg-surface-container-high text-on-surface-variant font-button rounded-xl hover:bg-hover-overlay transition-all active:scale-95 border border-outline-variant">取消</button>
+<button class="px-10 py-3 brand-gradient text-white font-button rounded-xl shadow-[0_2px_8px_rgba(99,102,241,0.4)] transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">save</span>
+                            保存更改
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px] rounded-full bg-surface-container-high/90 backdrop-blur-md border border-outline-variant shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex justify-between items-center px-6 py-2 z-50">
+<div class="flex flex-col items-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] font-body-sm">今天</span>
+</div>
+<div class="flex flex-col items-center bg-primary text-on-primary rounded-full p-3 shadow-lg -mt-4 transform scale-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-body-sm">设置</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions and focus effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'all 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Simple feedback on save
+        const saveBtn = document.querySelector('.brand-gradient');
+        saveBtn.addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> 保存中...';
+            this.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                this.innerHTML = '<span class="material-symbols-outlined">check_circle</span> 已保存!';
+                this.classList.remove('brand-gradient');
+                this.classList.add('bg-tertiary', 'text-on-tertiary');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.add('brand-gradient');
+                    this.classList.remove('bg-tertiary', 'text-on-tertiary', 'opacity-80');
+                }, 2000);
+            }, 1000);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["inter"],
+                    "code": ["jetbrainsMono"],
+                    "button": ["inter"],
+                    "body-sm": ["inter"],
+                    "body-md": ["inter"],
+                    "headline-md": ["inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F0F1A;
+            color: #E8E8ED;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2D2D44;
+        }
+        .upload-dashed {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23464554FF' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+        .progress-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+<!-- Screen 3: Library Background Simulation -->
+<div class="fixed inset-0 z-0 opacity-20 pointer-events-none">
+<div class="grid grid-cols-4 gap-6 p-10">
+<div class="h-48 bg-surface-container rounded-xl"></div>
+<div class="h-48 bg-surface-container rounded-xl"></div>
+<div class="h-48 bg-surface-container rounded-xl"></div>
+<div class="h-48 bg-surface-container rounded-xl"></div>
+</div>
+</div>
+<!-- Upload Overlay (P-009) -->
+<div class="relative z-10 w-full max-w-2xl glass-panel rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Header -->
+<div class="flex justify-between items-center px-6 py-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+<h1 class="font-headline-md text-headline-md text-text-primary">上传文档</h1>
+</div>
+<button class="text-on-surface-variant hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Main Content -->
+<div class="p-6 space-y-6">
+<!-- Drag & Drop Area -->
+<div class="upload-dashed rounded-xl p-10 flex flex-col items-center justify-center gap-4 transition-all hover:bg-hover-overlay group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-text-primary mb-1">拖拽文件到此处，或 <span class="text-primary font-semibold">点击上传</span></p>
+<p class="font-body-sm text-text-secondary">支持 PDF, DOCX, TXT, MD (最大 50MB)</p>
+</div>
+</div>
+<!-- Upload List -->
+<div class="space-y-3 max-h-[320px] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Item: Uploading -->
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant/30 group">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-md text-text-primary truncate">2024_Q3_Strategic_Review_Full.pdf</h3>
+<span class="font-body-sm text-primary">65%</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-body-sm text-text-secondary">12.4 MB</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-text-secondary">上传中...</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full progress-shimmer" style="width: 65%"></div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-status-error opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+</div>
+<!-- Item: Success -->
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant/30 group">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-surface-container-high rounded-lg text-tertiary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-md text-text-primary truncate">Product_Roadmap_V2.docx</h3>
+<span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-text-secondary">4.2 MB</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-tertiary">已完成</span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item: Failed -->
+<div class="p-4 bg-surface-container rounded-xl border border-status-error/30 group">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-status-error/10 rounded-lg text-status-error">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-md text-text-primary truncate">Raw_Dataset_Large_2024.csv</h3>
+<button class="text-primary font-body-sm hover:underline">重试</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-text-secondary">156.8 MB</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-status-error">文件过大 (上限 50MB)</span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-6 py-4 bg-surface-container-low flex justify-end gap-3 border-t border-outline-variant">
+<button class="px-6 py-2 rounded-lg font-button text-button text-on-surface hover:bg-hover-overlay transition-colors">
+                取消
+            </button>
+<button class="px-6 py-2 rounded-lg font-button text-button bg-primary text-on-primary-container shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                确认导入
+            </button>
+</div>
+</div>
+<!-- Side Navigation (Suppressed per rule - Transactional Context) -->
+<!-- Floating Interaction Background Overlay -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+
+</div>
+<script>
+        // Simple drag & drop visual feedback
+        const dropzone = document.querySelector('.upload-dashed');
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('bg-primary/5', 'scale-[1.01]', 'border-primary');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('bg-primary/5', 'scale-[1.01]', 'border-primary');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            console.log('Files dropped');
+            // Logic for file handling would go here
+        });
+    </script>
+</body></html>

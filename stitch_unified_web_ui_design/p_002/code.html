@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOffice AI - 注册</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "code": ["JetBrains Mono"],
+                    "button": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F0F1A;
+            color: #E8E8ED;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 45, 68, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #8083ff 0%, #571bc1 100%);
+        }
+        .strength-bar-segments div {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 overflow-x-hidden">
+<!-- Atmospheric Background Animation -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/10 blur-[120px]"></div>
+</div>
+<!-- Main Registration Container -->
+<main class="w-full max-w-[480px] z-10">
+<div class="glass-card p-space-8 md:p-space-10 rounded-xl flex flex-col gap-space-6">
+<!-- Header -->
+<div class="text-center flex flex-col gap-space-2">
+<div class="flex justify-center mb-space-2">
+<div class="w-12 h-12 brand-gradient rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary">创建账户</h1>
+<p class="font-body-md text-body-md text-text-secondary">加入 SmartOffice AI，开启智能办公新纪元</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-space-4" onsubmit="return false">
+<!-- Username -->
+<div class="flex flex-col gap-space-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant ml-1" for="username">用户名</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-[20px]">person</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-body-md" id="username" placeholder="输入您的用户名" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-space-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant ml-1" for="email">电子邮箱</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-[20px]">mail</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-body-md" id="email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<!-- Phone (Optional) -->
+<div class="flex flex-col gap-space-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant ml-1" for="phone">手机号 <span class="text-outline/40">(选填)</span></label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-[20px]">smartphone</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-body-md" id="phone" placeholder="输入手机号码" type="tel"/>
+</div>
+</div>
+<!-- Password & Strength Bar -->
+<div class="flex flex-col gap-space-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant ml-1" for="password">密码</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-[20px]">lock</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-12 pr-12 text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-body-md" id="password" placeholder="至少 8 位字符" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<!-- Password Strength Bar -->
+<div class="mt-1 px-1">
+<div class="flex gap-2 h-1 strength-bar-segments">
+<div class="flex-1 rounded-full bg-tertiary shadow-[0_0_8px_rgba(74,225,118,0.3)]"></div>
+<div class="flex-1 rounded-full bg-tertiary shadow-[0_0_8px_rgba(74,225,118,0.3)]"></div>
+<div class="flex-1 rounded-full bg-surface-container-highest"></div>
+<div class="flex-1 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-medium text-tertiary uppercase tracking-wider">强度: 中等</span>
+<span class="text-[10px] text-outline">建议包含特殊符号</span>
+</div>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-space-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant ml-1" for="confirm-password">确认密码</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-[20px]">lock_reset</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-body-md" id="confirm-password" placeholder="请再次输入密码" type="password"/>
+</div>
+</div>
+<!-- Terms & Conditions -->
+<div class="flex items-start gap-3 mt-2 px-1">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-outline-variant bg-surface-container-low checked:bg-primary checked:border-primary focus:ring-2 focus:ring-primary/20 transition-all" id="terms" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-on-primary text-[16px] pointer-events-none opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">check</span>
+</div>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer leading-tight" for="terms">
+                        我已阅读并同意 <a class="text-primary hover:underline transition-all" href="#">服务协议</a> 与 <a class="text-primary hover:underline transition-all" href="#">隐私政策</a>
+</label>
+</div>
+<!-- Submit Button -->
+<button class="mt-4 w-full brand-gradient text-white font-button text-button py-4 rounded-xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all duration-200" type="submit">
+                    立即注册
+                </button>
+</form>
+<!-- Login Redirect -->
+<div class="text-center pt-space-2">
+<p class="font-body-md text-body-md text-text-secondary">
+                    已有账号？ 
+                    <a class="text-primary font-semibold hover:text-primary-container transition-colors ml-1" href="#">立即登录</a>
+</p>
+</div>
+</div>
+<!-- Social Register (Optional extension to match modern login screens) -->
+<div class="mt-space-6 flex flex-col gap-space-4 items-center">
+<div class="flex items-center gap-space-4 w-full px-space-2">
+<div class="h-px flex-1 bg-outline-variant/30"></div>
+<span class="text-[12px] text-outline font-medium uppercase tracking-widest">第三方注册</span>
+<div class="h-px flex-1 bg-outline-variant/30"></div>
+</div>
+<div class="flex gap-space-4">
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-hover-overlay transition-all active:scale-90">
+<img class="w-5 h-5 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all" data-alt="Official Google logo icon for third-party authentication in a high-tech corporate dark mode interface." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</button>
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-hover-overlay transition-all active:scale-90">
+<img class="w-5 h-5 invert opacity-70 hover:opacity-100 transition-all" data-alt="Official GitHub Octocat logo icon for developer-focused authentication in a sleek dark theme." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</button>
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-hover-overlay transition-all active:scale-90">
+<span class="material-symbols-outlined text-[22px] text-outline">more_horiz</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Links -->
+<footer class="fixed bottom-8 w-full text-center px-6">
+<p class="font-body-sm text-body-sm text-outline/50">© 2024 SmartOffice AI. All rights reserved. 沪ICP备12345678号</p>
+</footer>
+<script>
+        // Micro-interaction for password strength feedback
+        const passwordInput = document.getElementById('password');
+        const segments = document.querySelectorAll('.strength-bar-segments div');
+        const strengthLabel = document.querySelector('.strength-bar-segments + div span');
+
+        passwordInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            // Simplified logic for demo
+            if (val.length === 0) {
+                segments.forEach(s => s.className = "flex-1 rounded-full bg-surface-container-highest");
+                strengthLabel.innerText = "强度: -";
+                strengthLabel.className = "text-[10px] font-medium text-outline uppercase tracking-wider";
+            } else if (val.length < 5) {
+                segments[0].className = "flex-1 rounded-full bg-status-error shadow-[0_0_8px_rgba(239,68,68,0.3)]";
+                segments[1].className = "flex-1 rounded-full bg-surface-container-highest";
+                segments[2].className = "flex-1 rounded-full bg-surface-container-highest";
+                segments[3].className = "flex-1 rounded-full bg-surface-container-highest";
+                strengthLabel.innerText = "强度: 弱";
+                strengthLabel.className = "text-[10px] font-medium text-status-error uppercase tracking-wider";
+            } else if (val.length < 8) {
+                segments[0].className = "flex-1 rounded-full bg-status-warning shadow-[0_0_8px_rgba(245,158,11,0.3)]";
+                segments[1].className = "flex-1 rounded-full bg-status-warning shadow-[0_0_8px_rgba(245,158,11,0.3)]";
+                segments[2].className = "flex-1 rounded-full bg-surface-container-highest";
+                segments[3].className = "flex-1 rounded-full bg-surface-container-highest";
+                strengthLabel.innerText = "强度: 一般";
+                strengthLabel.className = "text-[10px] font-medium text-status-warning uppercase tracking-wider";
+            } else {
+                segments[0].className = "flex-1 rounded-full bg-tertiary shadow-[0_0_8px_rgba(74,225,118,0.3)]";
+                segments[1].className = "flex-1 rounded-full bg-tertiary shadow-[0_0_8px_rgba(74,225,118,0.3)]";
+                segments[2].className = "flex-1 rounded-full bg-tertiary shadow-[0_0_8px_rgba(74,225,118,0.3)]";
+                segments[3].className = "flex-1 rounded-full bg-surface-container-highest";
+                strengthLabel.innerText = "强度: 中等";
+                strengthLabel.className = "text-[10px] font-medium text-tertiary uppercase tracking-wider";
+            }
+        });
+    </script>
+</body></html>

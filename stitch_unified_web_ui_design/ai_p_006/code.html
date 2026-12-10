@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOffice AI - 绘画创作中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary": "#d0bcff",
+                    "primary-container": "#8083ff",
+                    "surface": "#12121d",
+                    "surface-container": "#1f1e2a",
+                    "on-secondary": "#3c0091",
+                    "tertiary-container": "#00a74b",
+                    "outline": "#908fa0",
+                    "background": "#12121d",
+                    "text-primary": "#E8E8ED",
+                    "hover-overlay": "#252542",
+                    "surface-bright": "#383845",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "status-error": "#EF4444",
+                    "on-secondary-container": "#c4abff",
+                    "on-error": "#690005",
+                    "status-warning": "#F59E0B",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e3e0f1",
+                    "inverse-on-surface": "#302f3b",
+                    "primary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#571bc1",
+                    "surface-container-highest": "#343440",
+                    "surface-dim": "#12121d",
+                    "on-tertiary": "#003915",
+                    "tertiary": "#4ae176",
+                    "border-base": "#2D2D44",
+                    "on-tertiary-fixed": "#002109",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#1000a9",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "primary-fixed": "#e1e0ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1b1a26",
+                    "surface-container-high": "#292935",
+                    "on-tertiary-container": "#003111",
+                    "tertiary-fixed": "#6bff8f",
+                    "surface-variant": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed": "#23005c",
+                    "card-bg": "#1A1A2E",
+                    "secondary-fixed": "#e9ddff",
+                    "outline-variant": "#464554",
+                    "text-secondary": "#A0A0B8",
+                    "on-surface": "#e3e0f1",
+                    "on-tertiary-fixed-variant": "#005321"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-3": "12px",
+                    "space-4": "16px",
+                    "space-6": "24px",
+                    "space-1": "4px",
+                    "space-12": "48px",
+                    "space-10": "40px",
+                    "space-2": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter", "sans-serif"],
+                    "code": ["JetBrains Mono", "monospace"],
+                    "button": ["Inter", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "headline-md": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code": ["13px", {"lineHeight": "21px", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F0F1A;
+            color: #E8E8ED;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 45, 68, 0.5);
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #8083ff 0%, #571bc1 100%);
+        }
+        .brand-gradient:hover {
+            filter: brightness(1.1);
+        }
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 4;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2D44;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant shadow-sm flex justify-between items-center h-16 px-6">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">SmartOffice AI</span>
+<div class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-on-surface-variant font-body-md hover:bg-hover-overlay transition-colors px-3 py-1 rounded" href="#">快速模式</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">深度模式</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-2 text-body-md w-64 focus:ring-2 focus:ring-primary/20" placeholder="搜索我的创作..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-hover-overlay p-2 rounded-full transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a creative director in a high-tech office setting, captured with shallow depth of field. The person has a confident expression, with soft cinematic lighting illuminating their features against a background of glowing interface screens. The color palette is dominated by deep blues and subtle indigo highlights, consistent with a premium AI software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDeY5a-_RxCBYi-_mM5xQ0b24veUuwQIqX72FMUhbg_nPwKfr789SJH9RtGF5qF5eWNYuWlw4zGGBC7-Uftasz7ID2vMeswZfb0J-otdKkgHaTE2kwkGeYauAZHGzI5v4bG4fBph7cg-oYUC2WEkVI-jEHZCQFF4lP3owyMvnIm2RoZ1oBfJMlPYGa4U4Mk0sKVKH_zdk1d5W-srNO3UIBobaRVkxNJ9hquDAjl-9juCfVo3pxMloX8V0eZQpE3_oFNCEje7yQglI"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-40 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-6 pt-20 hidden lg:flex">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary leading-tight">创作中心</h2>
+<p class="text-on-surface-variant text-body-sm">AI 视觉生成引擎</p>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl brand-gradient text-white font-button shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined">add</span>
+            新建对话
+        </button>
+<div class="flex flex-col gap-1 mt-4">
+<p class="px-4 text-xs font-bold text-outline uppercase tracking-wider mb-2">最近创作</p>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2 border-l-4 border-tertiary active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-body-md truncate">今日对话</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md truncate">阿尔法项目</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md truncate">周会同步</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md truncate">草拟环节</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md">文档库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2" href="#">
+<span class="material-symbols-outlined">image</span>
+<span class="font-body-md">图片库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">设置</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-[280px] pt-24 pb-32 px-6 max-w-[1400px] mx-auto">
+<!-- Hero Section / Shader Background -->
+<div class="relative w-full h-[200px] rounded-3xl overflow-hidden mb-12 shadow-2xl">
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/80 to-transparent flex flex-col justify-center px-12">
+<h1 class="font-headline-lg text-headline-lg text-white mb-2">释放无限创意潜能</h1>
+<p class="text-on-surface-variant max-w-md">输入一段文字，SmartOffice AI 将瞬间将其转化为令人惊叹的高分辨率视觉艺术。</p>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Creation Controls (Left Column) -->
+<div class="xl:col-span-8 space-y-8">
+<!-- Prompt Input Area -->
+<section class="glass-panel p-6 rounded-3xl space-y-4 shadow-lg">
+<div class="flex items-center justify-between">
+<label class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">edit_note</span>
+                            输入创作提示词
+                        </label>
+<button class="text-primary text-body-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">lightbulb</span>
+                            随机灵感
+                        </button>
+</div>
+<textarea class="w-full h-32 bg-surface-container-lowest border border-border-base rounded-2xl p-4 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none" placeholder="描述你想要生成的画面，例如：一个身穿机甲的武士在霓虹闪烁的未来东京街头，电影感灯光，8k分辨率..."></textarea>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-3 py-1 rounded-full border border-border-base cursor-pointer hover:bg-hover-overlay"># 赛博朋克</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-3 py-1 rounded-full border border-border-base cursor-pointer hover:bg-hover-overlay"># 超写实</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-3 py-1 rounded-full border border-border-base cursor-pointer hover:bg-hover-overlay"># 宫崎骏风格</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-3 py-1 rounded-full border border-border-base cursor-pointer hover:bg-hover-overlay"># 宏大建筑</span>
+</div>
+</section>
+<!-- Style Selection Grid -->
+<section class="space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        风格预设
+                    </h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Realistic Style -->
+<div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer ring-2 ring-primary">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A hyper-realistic close-up portrait of an elderly traveler with deep wrinkles and stories in their eyes, glowing under a warm golden hour sunset. Professional photography style with high detail on skin texture and fabric. Colors are rich oranges, deep browns, and subtle indigo shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiN97iXmDJvpLXlNwNA_97rTzgiiiB6z5BzThKKTl3jQfErIFZSqwAZoFS5A1IjmzxMsQM4tCbPWsP4gH-RIQWcYfD2NYE7Z208UZ_JQZZJEDzOvZsGFmLmSwuAVQaIHMxC-1SNsF1klfJqaJ6MuZE9irWjBHAVmv0MgqDJD5RWbzfKd1N_kH4Z-qHJPOR_iIUU0_D2-y-O4S2tU5gvjTHtis5abaVyt8poaOXINSWuuaHB1W-igb5JX0jNkZQDhZ60cDa69XMivE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+<span class="text-white font-bold text-body-md">超写实主义</span>
+</div>
+<div class="absolute top-2 right-2 bg-primary text-on-primary-container p-1 rounded-full">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<!-- Anime Style -->
+<div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer hover:ring-2 ring-primary/50 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Dynamic high-action anime scene of a young mage casting a brilliant blue lightning spell in a lush fantasy forest at night. Sharp cell-shading style with vibrant electric colors, glowing magical particles, and deep purple silhouettes. High contrast and cinematic composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8xykqRWdcHftqqu_PHxPtv7sYrDXi0I3xV52LicYAgsZ2Pyn0ez3saX-wD4HDryhCM4Y0xelzl44uSrs7XSkGqCbeOeS8guYssPuq7edJO-hvWuw6DK8nIKPzTYxibw6g36ckpu0uPjQWzuf840zwj_68XZpp9nP5kSQLFxNZMBLpwHqqKe82u4K3N1f04ecV8OXuSRelBCdp8ycMPYZzdKuWiiR3w3d_mfdhXOnygF1N7_GtJ03N5wx-CBmdf61IH3131OyFvPY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+<span class="text-white font-bold text-body-md">二次元动漫</span>
+</div>
+</div>
+<!-- 3D Style -->
+<div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer hover:ring-2 ring-primary/50 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Whimsical 3D render of a small cozy cottage floating on a miniature cloud, surrounded by floating colorful bubbles and soft pastel flowers. Octane render style with soft clay textures, warm volumetric lighting, and a dreamy atmosphere. Colors include lavender, soft pink, and mint green." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH53BknGUPjQdm3PTjfqfzX2chEjWA_likoAY9B88otpJTSxRLi6OfRuO2rzZotD9pd3ouZ1Y9b-YW7y6BIczdu7su7N2qToGUN-fD3T40S9TNp8YxZ8XfK4pAD-tMauKS-nv9DEnnPJzMhvj-BHQ9bFQTcm86p_Lobb2kTy4QeyrqUpgrfigfP5CDQRPXQ-0ft_0hMiWLdBxmVO8HYvFoi5Qduq_b7DZe0iIW1IuOB7DrDFdreFiQfmLviFtfBENCNdVLh5StYjQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+<span class="text-white font-bold text-body-md">3D 渲染</span>
+</div>
+</div>
+<!-- Cyberpunk Style -->
+<div class="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer hover:ring-2 ring-primary/50 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sprawling futuristic cityscape at night with massive holographic advertisements reflecting off rain-slicked streets. Cyberpunk aesthetic with neon cyan and magenta lights piercing through a dark, foggy atmosphere. Industrial textures, flying vehicles, and complex vertical architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjGRmbn8tJaS_N5pqQ-MDKw_NTFHaYyM27kCbquG4NdW-e0JMAx2l3gdV9hKTzXixI0fvKpaMDcfNNTJ1u53J_S3PpZGegfcUdkQmNuzP35wEn8Lb-5a7eNomymT1xybOakfu5bzb2Ogn39Pb4kbQgVpS9JaRTNilFQ4WE2TfKsK1vJhHBcIT1NIAUOGxj2pcFWhKFds4xPgqnyEH7kCnZvKEH1qLsqGsku7hN5OC4ysdNXj8fDYXX0AvSdCf9aHrOiry9BNiiL8Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+<span class="text-white font-bold text-body-md">赛博朋克</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Settings -->
+<section class="glass-panel p-6 rounded-3xl space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">settings_input_component</span>
+                            高级参数
+                        </h3>
+<span class="text-outline text-xs px-2 py-1 border border-border-base rounded">Pro Mode</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-3">
+<label class="text-on-surface-variant text-body-md">负面提示词 (Negative Prompt)</label>
+<input class="w-full bg-surface-container-lowest border border-border-base rounded-xl px-4 py-2 text-body-md" placeholder="不希望出现的元素，如：畸形、模糊、低画质..." type="text"/>
+</div>
+<div class="space-y-3">
+<label class="text-on-surface-variant text-body-md">采样步数 (Steps)</label>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<div class="flex justify-between text-[10px] text-outline">
+<span>10</span>
+<span>30 (建议)</span>
+<span>50</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-4">
+<div class="flex-1 min-w-[150px] space-y-2">
+<span class="text-on-surface-variant text-body-sm">生成模型</span>
+<select class="w-full bg-surface-container-lowest border border-border-base rounded-xl px-4 py-2 text-body-md appearance-none">
+<option>SmartOffice-Flux.1</option>
+<option>Stable Diffusion XL</option>
+<option>Midjourney V6 Hybrid</option>
+</select>
+</div>
+<div class="flex-1 min-w-[150px] space-y-2">
+<span class="text-on-surface-variant text-body-sm">采样器</span>
+<select class="w-full bg-surface-container-lowest border border-border-base rounded-xl px-4 py-2 text-body-md appearance-none">
+<option>Euler a</option>
+<option>DPM++ 2M Karras</option>
+</select>
+</div>
+</div>
+</section>
+</div>
+<!-- Parameters (Right Column) -->
+<div class="xl:col-span-4 space-y-8">
+<!-- Ratio Selector -->
+<section class="glass-panel p-6 rounded-3xl space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary">尺寸比例</h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-secondary-container border border-primary text-on-secondary-container">
+<div class="w-6 h-6 border-2 border-current rounded-sm"></div>
+<span class="text-xs">1:1</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-container-high border border-border-base text-on-surface-variant hover:bg-hover-overlay">
+<div class="w-8 h-5 border-2 border-current rounded-sm"></div>
+<span class="text-xs">16:9</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-container-high border border-border-base text-on-surface-variant hover:bg-hover-overlay">
+<div class="w-5 h-8 border-2 border-current rounded-sm"></div>
+<span class="text-xs">9:16</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-container-high border border-border-base text-on-surface-variant hover:bg-hover-overlay">
+<div class="w-7 h-5 border-2 border-current rounded-sm"></div>
+<span class="text-xs">4:3</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-container-high border border-border-base text-on-surface-variant hover:bg-hover-overlay">
+<div class="w-5 h-7 border-2 border-current rounded-sm"></div>
+<span class="text-xs">3:4</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-container-high border border-border-base text-on-surface-variant hover:bg-hover-overlay">
+<span class="material-symbols-outlined">settings_overscan</span>
+<span class="text-xs">自定义</span>
+</button>
+</div>
+</section>
+<!-- Generation Stats -->
+<section class="glass-panel p-6 rounded-3xl space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary">生成统计</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">今日余额</span>
+<span class="text-primary font-bold">482 / 500 次</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[96%]"></div>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-outline">优先级队列</span>
+<span class="text-tertiary">已启用</span>
+</div>
+</div>
+</section>
+<!-- Tips / Notice -->
+<div class="p-6 rounded-3xl bg-primary/10 border border-primary/20">
+<p class="text-primary text-body-sm leading-relaxed">
+<span class="font-bold">💡 小提示：</span>
+                        使用更具体的动词和材质描述词（如 "glowing", "translucent", "brushed metal"）能获得更高质量的效果。
+                    </p>
+</div>
+</div>
+</div>
+<!-- Gallery / History Section -->
+<section class="mt-20 space-y-8">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-white">历史作品瀑布流</h2>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-hover-overlay text-body-sm">全选</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-hover-overlay text-body-sm">批量下载</button>
+</div>
+</div>
+<div class="masonry-grid">
+<!-- Item 1 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="A futuristic robotic arm delicately holding a glowing red lotus flower in a sterile, dark laboratory setting. Cinematic lighting highlights the chrome surfaces and intricate wires of the arm against a deep indigo background. Hyper-realistic details, bokeh effect, and a sense of harmony between machine and nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC47u0nzQSGSkj2OIusO8qnktT0HUoqLZoGkooEAKGu677_Rr_OjNLiDhtnFpQc4tZVCRvQhNEOYjb2NgYaM75GDg1qA67jOr8nMSYSrP9I62_yqSG8hbRAU1aSBxYmJHYPrnCtBIQd7ZYGHT4JV9T8aDtEdS060I9rfleFop2IJOTbru10nWkrjL54mCuXEnk13_lZG3TTLSs0_hNybU_PRwz5Y2-ST3PLh7UkBHLOc5gx6VTgzQjVAmUN0NBPiI0jFZs7DvFQbAk"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-white">download</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-white">favorite</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="A sprawling, multi-layered vertical city at sunset, with golden light reflecting off thousands of windows. Dense urban environment with flying pods, floating parks, and colossal corporate towers. Digital art style with complex textures and a vibrant, warm color palette mixed with cool evening shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkmzXL7k09augKezDfj_qu6SeP57pdQ-J2lxVl7gMDGprvcC4oycEcKGnv5izW3fbhxKzpX1UczaXwdSxkKHH80nCQzcHtonncnScyb3oID8vwKFQ61qjhgM2Ds5kU6CwG5fpsK3GBrV_o_nCQcmtAbhzm854DgPXkaqN5vHNX5WOrmv2OLQZyqU788farA1O7fFSt2KeHhVtcxzJJ4EgGPLxyaqU4wK1wdHS_prV-AiNFtZy8MShEeP4UyaCdROkLqebjJAHC8hI"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="Stylized portrait of a young woman with hair made of liquid cosmic matter, sparkling with stars and distant nebulae. Minimalist background, focus on the surreal textures and ethereal glow. Artstation trending style, dreamlike atmosphere with deep violets and glowing magentas." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9LjP5Dgt9zZjffk2xCEZSgnyDR7HbqA2Kae6Edsbwx2Ri0rkfUMjjWLGRxpqhEGCZczLKQ71_yXsvAJ6psWW67KLmNdi26hTD_aodey8oaGaRFrYiKyuhgjPyzp5yN-Lg5ygF5yLdHpqr0ezewHFT-CpoIAPdpwDiNUZ-cy2tv3CB0A2ZA_KCnbhabdhqRLMDJAtvukhS4JoMMQEVPEoBfOFnZLgKlPAWSv2IKXKB6PvpVTwMVz15YsnHC8ObyvTyXqUPFtxkdQQ"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Item 4 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="Low-poly isometric 3D scene of a high-tech gamer's room at night. Multiple glowing monitors, neon strip lights, and a mechanical keyboard. Vibrant purple and teal color scheme with sharp shadows and a clean, digital aesthetic. Every detail from the cables to the posters is rendered with precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-2C6PkWobV_vi-xzKAI5awzk3OLuMZC8kCgA7IOt59k4Hoz9KoOHmhkorZjdlS_z-xjA3d94Qh5815BTvhccoXyS0TFoamBIZWNM415p8jMlILPyBionZ9G7oADGsTY14VMqCkRTzZSoRjGemntjaC0UNRgEE_j_HR2NjGTazeVQe47oyXa3j77UBwiMFt9LuJ3tgB1VYZlqy6SwVr1YwMYVGTH2EjDHBAnaWi-Y2eErY0JuwuSlekfak2laX5c8crF9IQj8j41k"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Item 5 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="Macro photography of a mechanical butterfly with translucent crystalline wings, resting on a glowing fiber-optic plant. Intricate gears and brass fittings visible through the wings. Soft, moody lighting with a focus on shimmering textures and bioluminescent colors. Deep blue and emerald green palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkBHHBYC8KN0DvYHj9yZJOaP8uups8JUmQEhDUSTEnWQ0dLJAGpFowuhsnqyTASi0owGKLvdNj_HRLAmXUWnad4YEf4CYuQ3fvcF5iBg1b31zMFW-0Ox4e3FKg_DQ7B4SqVA9_fAHx72dfeH8tHo4KfsqnYgPdD0muP76C4caoBQ4BDpeYWiUy8eTheQBGWCk-AnYv-_F22r-lngyCerWqQ1XUeNpHQRf8qO3s0P6YQx20xUGUwSflt8IgQDUi31jbh2UETBEuLHM"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Item 6 -->
+<div class="masonry-item group relative overflow-hidden rounded-2xl bg-card-bg">
+<img class="w-full object-cover rounded-2xl" data-alt="Grand library interior with floating books and spirits of ancient scholars reading by candlelight. Dark academia aesthetic with towering mahogany shelves, emerald green carpets, and mystical golden particles in the air. Highly detailed, atmospheric lighting, and a feeling of ancient magic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0vL4uk9gM-cU4zfrG1O-bqaBMdcNuobTrEgsgAiRb674VVAD6sJIi5shDPGEsQVLTNM_GyQW2wiVfpt1vVKzizh1THxgvoWMwljjvufPqDx3ooHrEy1hp4zdB1ZY7lv3CBrY_l2ARLJckhq28buR2-MXyuPHOueQqlxtzkk-14qD4rm3hm4PPudWa57M7W8y7D0DwB0UkcbQ6XlcvcJZY_OBYuCYrXPRQB4CiJVYegDzQZ66rIEwfnuQUlIFkIoccymRuF8Mu18g"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<div class="flex justify-center py-10">
+<button class="px-8 py-3 rounded-xl border border-border-base text-on-surface-variant hover:bg-surface-container-high transition-colors font-button">
+                    加载更多作品
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Creation Trigger) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px] rounded-full bg-surface-container-high/90 backdrop-blur-md border border-outline-variant shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex justify-between items-center px-4 py-2 z-50">
+<div class="flex items-center gap-1">
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<div class="flex-1 px-4">
+<div class="text-center">
+<span class="text-xs text-outline font-bold uppercase tracking-widest">Smart Generation Ready</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary rounded-full px-8 py-3 flex items-center gap-2 font-bold shadow-lg shadow-primary/30 transition-transform hover:scale-105 active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+            开始生成
+        </button>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple scale effect for cards on hover
+        const cards = document.querySelectorAll('.masonry-item');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Ratio selector toggle
+        const ratioButtons = document.querySelectorAll('.grid-cols-3 button');
+        ratioButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ratioButtons.forEach(b => {
+                    b.classList.remove('bg-secondary-container', 'border-primary', 'text-on-secondary-container');
+                    b.classList.add('bg-surface-container-high', 'border-border-base', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-secondary-container', 'border-primary', 'text-on-secondary-container');
+                btn.classList.remove('bg-surface-container-high', 'border-border-base', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

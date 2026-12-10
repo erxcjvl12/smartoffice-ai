@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartOffice AI - 深度模式</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "hover-overlay": "#252542",
+                    "on-secondary-container": "#c4abff",
+                    "on-tertiary-fixed-variant": "#005321",
+                    "on-surface": "#e3e0f1",
+                    "surface": "#12121d",
+                    "on-primary-fixed": "#07006c",
+                    "on-tertiary-container": "#003111",
+                    "primary-fixed": "#e1e0ff",
+                    "tertiary-container": "#00a74b",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "on-secondary": "#3c0091",
+                    "primary-container": "#8083ff",
+                    "on-background": "#e3e0f1",
+                    "surface-container-high": "#292935",
+                    "surface-container-lowest": "#0d0d18",
+                    "secondary-fixed": "#e9ddff",
+                    "on-error": "#690005",
+                    "tertiary": "#4ae176",
+                    "on-tertiary": "#003915",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-container-highest": "#343440",
+                    "surface-tint": "#c0c1ff",
+                    "border-base": "#2D2D44",
+                    "secondary-container": "#571bc1",
+                    "outline": "#908fa0",
+                    "status-error": "#EF4444",
+                    "text-secondary": "#A0A0B8",
+                    "inverse-surface": "#e3e0f1",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-dim": "#12121d",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#302f3b",
+                    "surface-bright": "#383845",
+                    "surface-container": "#1f1e2a",
+                    "on-tertiary-fixed": "#002109",
+                    "primary": "#c0c1ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "status-warning": "#F59E0B",
+                    "outline-variant": "#464554",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "on-secondary-fixed": "#23005c",
+                    "surface-variant": "#343440",
+                    "tertiary-fixed": "#6bff8f",
+                    "on-primary": "#1000a9",
+                    "background": "#12121d",
+                    "on-error-container": "#ffdad6",
+                    "card-bg": "#1A1A2E",
+                    "on-primary-container": "#0d0096",
+                    "text-primary": "#E8E8ED",
+                    "inverse-primary": "#494bd6",
+                    "surface-container-low": "#1b1a26",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "secondary": "#d0bcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "space-4": "16px",
+                    "space-10": "40px",
+                    "space-1": "4px",
+                    "space-3": "12px",
+                    "space-2": "8px",
+                    "space-6": "24px",
+                    "space-12": "48px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "code": ["JetBrains Mono", "monospace"],
+                    "headline-lg-mobile": ["Inter", "sans-serif"],
+                    "headline-lg": ["Inter", "sans-serif"],
+                    "headline-md": ["Inter", "sans-serif"],
+                    "button": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                    "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                    "code": ["13px", { "lineHeight": "21px", "fontWeight": "400" }],
+                    "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "headline-md": ["18px", { "lineHeight": "25px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "button": ["14px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(26, 26, 46, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2D2D44; }
+        .user-bubble-shadow { box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2); }
+        .glow-focus:focus-within { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); border-color: #c0c1ff; }
+        
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #343440; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #464554; }
+    </style>
+</head>
+<body class="bg-background text-text-primary h-screen w-full flex overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-40 border-r border-outline-variant bg-surface-container-low hidden md:flex flex-col p-4 gap-6 flat">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2 mt-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">SmartOffice AI</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">智能助手</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 flex items-center justify-center gap-2 font-button text-button hover:bg-surface-tint transition-colors active:scale-95 duration-150 shadow-sm mt-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            新建对话
+        </button>
+<!-- Main Navigation -->
+<div class="flex-1 overflow-y-auto mt-4">
+<p class="font-body-sm text-body-sm text-text-secondary px-4 mb-2 uppercase tracking-wider">最近会话</p>
+<nav class="flex flex-col gap-1">
+<!-- Active Item -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-2 border-l-4 border-tertiary font-body-md text-body-md active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span class="truncate">今日对话</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate">阿尔法项目</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate">周会同步</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="truncate">草拟环节</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-4 border-t border-border-base">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>文档库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">image</span>
+<span>图片库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-hover-overlay rounded-lg px-4 py-2 font-body-md text-body-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative md:ml-[280px] w-full h-full bg-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full md:w-[calc(100%-280px)] z-30 bg-surface/80 backdrop-blur-xl flex justify-between items-center h-16 px-6 shadow-sm border-b border-outline-variant font-headline-md text-headline-md text-primary">
+<!-- Mobile Menu & Title -->
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:bg-hover-overlay p-2 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="md:hidden font-headline-md text-headline-md font-bold text-primary">
+                    SmartOffice AI
+                </div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex gap-6 ml-4">
+<a class="text-on-surface-variant font-body-md hover:bg-hover-overlay transition-colors px-3 py-1.5 rounded-md active:scale-95 duration-200" href="#">快速模式</a>
+<!-- Active Link -->
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md px-1 active:scale-95 duration-200" href="#">深度模式</a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-hover-overlay transition-colors p-2 rounded-full active:scale-95 duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:bg-hover-overlay transition-colors p-2 rounded-full active:scale-95 duration-200 flex items-center justify-center relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-status-error rounded-full border border-surface"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden shrink-0 ml-2 cursor-pointer hover:ring-2 ring-primary transition-all">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate user with subtle rim lighting against a dark, minimalist background. The style is modern, sharp, and slightly futuristic, fitting a tech-forward platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiaIxuS0KkKKHJU8cBoZEh9eDYXfi3VAMdb3ttTiPI8YqReFOnKaCUIX0ytUmzqR9YytM_NmFmaNq39t6EtE_qeySxiccUrTi9p8ryTb7a9r92OshjBpjIBtil_ulClOfB_N-ttvmknPKstXzhes6CsKX1ycUuBLsaLOL9b7s68R152zxP6VH7Qx9bGTBhHVeZ368WnAAHJx7mg-QmqHGdtOBDqMVqHE6XjQGsU2MFTH-An_3VxUMKauZyydacuFPVK8wXifOM6WU"/>
+</div>
+</div>
+</header>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto w-full pt-20 pb-32 px-4 md:px-8 lg:px-12 xl:px-24 flex flex-col gap-8 scroll-smooth">
+<!-- Intro / Date Spacer -->
+<div class="text-center mt-4">
+<span class="inline-block bg-surface-container-high text-text-secondary font-body-sm text-body-sm px-3 py-1 rounded-full border border-border-base">今天, 10:42 AM</span>
+</div>
+<!-- User Message (Right Aligned) -->
+<div class="flex w-full justify-end">
+<div class="max-w-[85%] md:max-w-[70%] flex flex-col items-end gap-2">
+<div class="bg-secondary-container text-on-secondary-container rounded-2xl rounded-tr-sm p-space-4 font-body-md text-body-md leading-relaxed user-bubble-shadow">
+                        请帮我深度分析一下最新的全球AI market趋势报告，并用 Markdown 格式输出总结，重点关注企业级应用。包含一些关键数据和简单的 Python 分析代码示例。
+                    </div>
+</div>
+</div>
+<!-- AI Message (Left Aligned) -->
+<div class="flex w-full justify-start gap-4">
+<!-- AI Avatar -->
+<div class="w-10 h-10 rounded-xl bg-surface-bright border border-outline-variant flex items-center justify-center shrink-0 shadow-sm mt-1">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology_alt</span>
+</div>
+<!-- AI Content Container -->
+<div class="max-w-[90%] md:max-w-[80%] flex flex-col gap-3 w-full">
+<!-- Meta Header -->
+<div class="flex items-center gap-2 text-tertiary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<span class="font-medium">深度模式 🔍</span>
+<span class="text-text-secondary ml-2">• 耗时 4.2s</span>
+</div>
+<!-- Chain of Thought (Collapsible) -->
+<details class="bg-surface-container-highest rounded-lg border border-outline-variant overflow-hidden group cursor-pointer w-full max-w-2xl transition-all">
+<summary class="flex items-center gap-2 p-3 text-text-secondary font-body-sm text-body-sm hover:bg-hover-overlay transition-colors select-none list-none">
+<span class="material-symbols-outlined text-[16px] text-secondary">psychology</span>
+<span class="font-medium">思维链 (Chain of Thought)</span>
+<span class="material-symbols-outlined text-[16px] ml-auto transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-4 pt-0 border-t border-border-base mt-1 text-text-secondary font-body-sm text-body-sm space-y-2 opacity-80">
+<p class="flex gap-2"><span class="text-primary-fixed-dim">1.</span> 解析用户请求：需要全球AI市场趋势、聚焦企业级应用、包含数据和Python代码、Markdown格式。</p>
+<p class="flex gap-2"><span class="text-primary-fixed-dim">2.</span> 检索知识库与最新研报 (2023-2024)... 发现重点领域为 Generative AI, RAG架构, 以及端侧模型。</p>
+<p class="flex gap-2"><span class="text-primary-fixed-dim">3.</span> 综合关键数据：企业采用率提升至约65%，IT预算倾斜显著。</p>
+<p class="flex gap-2"><span class="text-primary-fixed-dim">4.</span> 构建Python示例：展示如何用pandas进行简单的行业投资增长率计算。</p>
+<p class="flex gap-2"><span class="text-primary-fixed-dim">5.</span> 格式化输出：生成结构化Markdown。</p>
+</div>
+</details>
+<!-- Main Markdown Content -->
+<div class="card-bg text-on-surface rounded-2xl rounded-tl-sm p-space-4 md:p-6 border border-border-base font-body-md text-body-md leading-loose shadow-sm">
+<h3 class="font-headline-md text-headline-md text-primary mt-2 mb-4">全球 AI 市场趋势报告总结 (聚焦企业级)</h3>
+<p class="mb-4">根据最新市场分析，AI 技术正在从“实验性探索”快速迈入“核心业务集成”阶段。企业级市场的增长尤为显著，主要由生成式人工智能 (GenAI) 和大语言模型 (LLM) 的落地驱动。</p>
+<div class="mb-6 space-y-2">
+<p><strong class="font-bold text-inverse-surface">核心洞察：</strong></p>
+<ul class="list-disc pl-5 text-on-surface-variant space-y-1 marker:text-primary">
+<li><strong class="text-on-surface">企业采用率激增：</strong> 超过 <span class="text-tertiary-fixed font-code">65%</span> 的受访大型企业已在至少一个业务部门中部署了 AI 解决方案。</li>
+<li><strong class="text-on-surface">RAG 架构成为主流：</strong> 检索增强生成 (RAG) 解决了数据隐私和幻觉问题，成为金融、医疗等强监管行业的首选架构。</li>
+<li><strong class="text-on-surface">IT 预算重构：</strong> 预计到 2025 年，企业 IT 预算中用于 AI 基础设施和软件的比例将增加约 <span class="text-tertiary-fixed font-code">40%</span>。</li>
+</ul>
+</div>
+<p class="mb-3"><strong class="font-bold text-inverse-surface">投资趋势数据分析示例</strong></p>
+<p class="mb-3 text-on-surface-variant">以下是一个简单的 Python 脚本，用于演示如何分析不同行业在 AI 领域的年度投资增长率计算：</p>
+<!-- Code Block -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-base overflow-hidden my-4 relative group">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-highest border-b border-border-base text-text-secondary font-code text-body-sm text-[11px] uppercase tracking-wider">
+<span>Python</span>
+<button class="hover:text-primary transition-colors flex items-center gap-1 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> 复制
+                                </button>
+</div>
+<pre class="p-4 overflow-x-auto font-code text-code text-on-surface-variant leading-relaxed"><code><span class="text-tertiary">import</span> pandas <span class="text-tertiary">as</span> pd
+
+<span class="text-outline"># 模拟数据：各行业 AI 投资额 (十亿美元)</span>
+data = {
+    <span class="text-secondary-fixed-dim">'Industry'</span>: [<span class="text-secondary-fixed-dim">'Finance'</span>, <span class="text-secondary-fixed-dim">'Healthcare'</span>, <span class="text-secondary-fixed-dim">'Retail'</span>, <span class="text-secondary-fixed-dim">'Manufacturing'</span>],
+    <span class="text-secondary-fixed-dim">'2023_Invest'</span>: [<span class="text-primary-fixed-dim">12.5</span>, <span class="text-primary-fixed-dim">8.2</span>, <span class="text-primary-fixed-dim">5.4</span>, <span class="text-primary-fixed-dim">6.1</span>],
+    <span class="text-secondary-fixed-dim">'2024_Invest'</span>: [<span class="text-primary-fixed-dim">18.0</span>, <span class="text-primary-fixed-dim">13.5</span>, <span class="text-primary-fixed-dim">7.8</span>, <span class="text-primary-fixed-dim">9.5</span>]
+}
+
+df = pd.DataFrame(data)
+
+<span class="text-outline"># 计算同比增长率 (YoY Growth %)</span>
+df[<span class="text-secondary-fixed-dim">'YoY_Growth_%'</span>] = ((df[<span class="text-secondary-fixed-dim">'2024_Invest'</span>] - df[<span class="text-secondary-fixed-dim">'2023_Invest'</span>]) / df[<span class="text-secondary-fixed-dim">'2023_Invest'</span>]) * <span class="text-primary-fixed-dim">100</span>
+
+<span class="text-tertiary">print</span>(df[[<span class="text-secondary-fixed-dim">'Industry'</span>, <span class="text-secondary-fixed-dim">'YoY_Growth_%'</span>]].round(<span class="text-primary-fixed-dim">2</span>))</code></pre>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center gap-2 mt-1">
+<button class="text-text-secondary hover:text-primary hover:bg-hover-overlay p-1.5 rounded-md transition-all active:scale-90 duration-200" title="点赞">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span>
+</button>
+<button class="text-text-secondary hover:text-status-error hover:bg-hover-overlay p-1.5 rounded-md transition-all active:scale-90 duration-200" title="点踩">
+<span class="material-symbols-outlined text-[18px]">thumb_down</span>
+</button>
+<div class="w-px h-4 bg-border-base mx-1"></div>
+<button class="text-text-secondary hover:text-primary hover:bg-hover-overlay p-1.5 rounded-md transition-all active:scale-90 duration-200 flex items-center gap-1 font-button text-[12px]" title="复制内容">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="text-text-secondary hover:text-primary hover:bg-hover-overlay p-1.5 rounded-md transition-all active:scale-90 duration-200 flex items-center gap-1 font-button text-[12px]" title="重新生成">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom padding element to ensure scrolling above fixed bottom bar -->
+<div class="h-10"></div>
+</div>
+<!-- BottomNavBar (Chat Input Area) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[800px] z-50 md:ml-[140px]"> <!-- md:ml-[140px] compensates for the 280px sidebar to keep it centered in main content -->
+<div class="bg-surface-container-high/90 backdrop-blur-md rounded-full border border-outline-variant shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex justify-between items-center px-2 py-2 glow-focus transition-all">
+<!-- Attachment Button (Inactive Navigation style from JSON) -->
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90 duration-200 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<!-- Input Field (Bridging the gap between JSON items) -->
+<div class="flex-1 px-2">
+<input class="w-full bg-transparent border-none text-on-surface font-body-md text-body-md focus:ring-0 placeholder:text-[#6B6B80] h-10" placeholder="向 SmartOffice AI 发送消息..." type="text"/>
+</div>
+<!-- Voice Button (Inactive Navigation style) -->
+<button class="text-on-surface-variant p-3 hover:text-primary transition-transform hover:scale-110 active:scale-90 duration-200 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<!-- Send Button (Active Navigation style from JSON) -->
+<button class="bg-primary text-on-primary rounded-full p-3 hover:scale-105 active:scale-90 duration-200 flex items-center justify-center shrink-0 shadow-md shadow-primary/20 ml-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<!-- Small footer text -->
+<div class="text-center mt-3 text-[#6B6B80] font-body-sm text-[11px]">
+                SmartOffice AI 可能会犯错。请考虑核实重要信息。
+            </div>
+</div>
+</main>
+</body></html>

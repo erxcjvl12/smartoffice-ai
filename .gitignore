@@ -1,0 +1,49 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and generated output
+node_modules/
+.venv/
+venv/
+env/
+dist/
+dist-ssr/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+coverage/
+htmlcov/
+
+# Runtime data, logs and local test responses
+logs/
+uploads/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+/test_reg2.json
+/test_register.json
+/back-end/test_*.json
+/back-end/test_stdout.txt
+/back-end/test_stderr.txt
+
+# Local editor / OS state
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.local

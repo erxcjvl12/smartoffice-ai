@@ -1,0 +1,40 @@
+这是 SmartOffice AI 项目的技术路线文档。
+
+项目目标：构建一个基于 FastAPI + MySQL + Vue3 + DeepSeek 的 AI 智能办公助手。
+
+核心技术栈：
+- 前端：Vue 3 + TypeScript + Vite
+- 后端：FastAPI + SQLAlchemy 异步 ORM
+- 数据库：MySQL 8.0
+- AI 模型：DeepSeek Chat
+- 文档解析：Kimi Moonshot API
+
+RAG 流程：
+1. 用户上传 PDF/Word/Excel 等文档
+2. 后端将文档转发给 Kimi 进行解析
+3. 解析后的纯文本存入 MySQL
+4. 用户提问时，先从 MySQL 读取文档内容
+5. 将文档内容与用户问题一起发送给 DeepSeek
+6. DeepSeek 基于文档内容生成回答
+
+支持的文档格式：
+- PDF 文档
+- Word 文档（doc/docx）
+- Excel 表格（xls/xlsx）
+- PowerPoint 演示文稿（ppt/pptx）
+- 纯文本（txt/md/csv）
+- 源代码文件（py/js/ts/java/c++/go 等）
+
+关键技术决策：
+- 使用 Kimi 进行文档解析是因为它支持格式广泛且准确率高
+- DeepSeek 用于对话生成因为它在中文场景下表现优秀
+- 文档内容以 system 消息形式注入到对话上下文
+- 文档大小限制为 100MB
+- 文档内容限制为 60000 字符
+
+项目里程碑：
+- 第一阶段：基础聊天功能（已完成）
+- 第二阶段：文档上传与解析（已完成）
+- 第三阶段：基于文档的智能问答（已完成）
+- 第四阶段：用户认证与权限管理
+- 第五阶段：多模态能力（图片理解）

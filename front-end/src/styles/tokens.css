@@ -1,0 +1,201 @@
+/* SmartOffice AI — Design Tokens
+ * 基于 5-SmartOffice_AI_高保真原型页面描述清单_v1.0.0.md 第 1 章
+ * 与 stitch_unified_web_ui_design/smartoffice_ai_astral/DESIGN.md
+ */
+
+:root {
+  /* ========== 1.1 色彩系统（深色主题默认） ========== */
+  /* 品牌色板 */
+  --brand-primary: #6366F1;
+  --brand-primary-hover: #818CF8;
+  --brand-primary-active: #4F46E5;
+  --brand-secondary: #8B5CF6;
+  --brand-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #818CF8 0%, #A78BFA 100%);
+
+  /* 深色主题背景色板 */
+  --bg-page: #0F0F1A;
+  --bg-card: #1A1A2E;
+  --bg-hover: #252542;
+  --bg-selected: #3E3E5E;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-brand-soft: rgba(99, 102, 241, 0.1);
+  --border-brand-soft: rgba(99, 102, 241, 0.3);
+
+  /* 边框 */
+  --border-base: #2D2D44;
+
+  /* 文字色板 */
+  --text-primary: #E8E8ED;
+  --text-secondary: #A0A0B8;
+  --text-disabled: #6B6B80;
+  --text-link: #818CF8;
+  --text-error: #EF4444;
+  --text-success: #22C55E;
+  --text-warning: #F59E0B;
+
+  /* 功能色板 */
+  --color-quick: #F59E0B;
+  --color-quick-bg: rgba(245, 158, 11, 0.1);
+  --color-quick-border: rgba(245, 158, 11, 0.3);
+  --color-deep: #3B82F6;
+  --color-deep-bg: rgba(59, 130, 246, 0.1);
+  --color-deep-border: rgba(59, 130, 246, 0.3);
+  --color-mic: #EF4444;
+  --color-mic-bg: rgba(239, 68, 68, 0.1);
+  --color-mic-border: rgba(239, 68, 68, 0.3);
+  --color-search: #10B981;
+  --color-search-bg: rgba(16, 185, 129, 0.1);
+  --color-search-border: rgba(16, 185, 129, 0.4);
+  --color-think: #A855F7;
+  --color-think-bg: rgba(168, 85, 247, 0.1);
+  --color-think-border: rgba(168, 85, 247, 0.3);
+
+  /* 用户消息气泡（蓝） */
+  --user-bubble: #6366F1;
+  --user-bubble-text: #FFFFFF;
+
+  /* 透明 / 弱化变体 */
+  --black-30: rgba(0, 0, 0, 0.3);
+  --black-50: rgba(0, 0, 0, 0.5);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-20: rgba(255, 255, 255, 0.2);
+
+  /* ========== 1.2 字体规范 ========== */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-icon: 'Material Symbols Outlined';
+
+  --fs-brand-title: 24px;
+  --fw-brand-title: 600;
+  --lh-brand-title: 1.3;
+  --ls-brand-title: -0.02em;
+
+  --fs-module-title: 18px;
+  --fw-module-title: 600;
+  --lh-module-title: 1.4;
+  --ls-module-title: -0.01em;
+
+  --fs-body: 14px;
+  --fw-body: 400;
+  --lh-body: 1.6;
+
+  --fs-body-sm: 12px;
+  --fw-body-sm: 400;
+  --lh-body-sm: 1.5;
+  --ls-body-sm: 0.01em;
+
+  --fs-code: 13px;
+  --fw-code: 400;
+  --lh-code: 1.6;
+
+  --fs-button: 14px;
+  --fw-button: 500;
+  --lh-button: 1;
+  --ls-button: 0.02em;
+
+  --fs-data: 28px;
+  --fw-data: 700;
+  --lh-data: 1.2;
+  --ls-data: -0.02em;
+
+  /* ========== 1.3 间距系统 ========== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ========== 1.4 圆角系统 ========== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========== 1.5 阴影系统 ========== */
+  --shadow-message: 0 2px 8px rgba(99, 102, 241, 0.2);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  /* ========== 1.5.1 品牌色发光阴影 ========== */
+  --shadow-brand-soft: 0 4px 14px rgba(99, 102, 241, 0.39);
+  --shadow-brand-strong: 0 6px 20px rgba(99, 102, 241, 0.5);
+  --shadow-recording: 0 0 20px rgba(239, 68, 68, 0.4);
+
+  /* ========== 布局尺寸 ========== */
+  --header-height: 56px;
+  --sidebar-width: 260px;
+  --right-panel-width: 300px;
+  --bottom-nav-height: 64px;
+  --composer-min-height: 64px;
+  --composer-max-height: 200px;
+
+  /* ========== 1.5.2 层级 ========== */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 1000;
+  --z-sidebar: 900;
+  --z-panel: 900;
+  --z-modal: 1100;
+  --z-model-dropdown: 1100;
+  --z-overlay: 1200;
+  --z-lightbox: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+
+  /* ========== 13.2 动效曲线 ========== */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-mid: 250ms;
+  --dur-slow: 300ms;
+  --dur-slower: 500ms;
+}
+
+/* ========== 浅色主题（管理后台 P-013~015） ========== */
+.theme-light {
+  --bg-page: #F8F9FB;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F3F4F6;
+  --bg-selected: rgba(99, 102, 241, 0.05);
+  --border-base: #E5E7EB;
+  --border-brand-soft: rgba(99, 102, 241, 0.5);
+
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --text-disabled: #9CA3AF;
+  --text-link: #4F46E5;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  /* 浅色主题下头像 / 卡片子色 */
+  --white-10: #F3F4F6;
+}
+
+/* ========== 全局过渡基础 ========== */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity,
+    box-shadow, transform;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-in-out);
+}

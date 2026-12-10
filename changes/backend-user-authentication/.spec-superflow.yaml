@@ -1,0 +1,45 @@
+# .spec-superflow.yaml — lightweight state machine
+# Derived data. Always rebuildable from artifacts. Lost/corrupt → fall back to content-level detection.
+
+# === Core state ===
+state: exploring
+workflow: full
+revision: null
+
+# === Hashes (fast staleness detection) ===
+artifacts_hash: null
+contract_hash: null
+
+# === Execution progress ===
+execution_mode: null
+execution_plan_hash: null
+execution_plan_revision: null
+batches_completed: 0
+test_result: null
+spec_merged: false
+
+# === Metadata ===
+change_name: backend-user-authentication
+last_transition: 2026-07-17T02:18:21.755Z
+last_transition_from: null
+last_transition_to: null
+
+# === Decision points ===
+dp_0_decisions: 变更名 backend-user-authentication；实现 FastAPI + MySQL 用户认证闭环，包含注册、邮箱/手机号登录、JWT access/refresh token、记住登录、Redis 限流、测试、接口文档并接通现有 Vue 前端；暂不实现短信/邮件验证码、找回密码、第三方登录；数据库使用本机 Navicat 本地BD 的 ai_office_assistant 实例；按审批点确认推进。
+dp_0_result: confirmed
+dp_0_confirmed: true
+dp_0_timestamp: 2026-07-17T02:19:53Z
+dp_1_result: confirmed: implement a focused FastAPI/MySQL/Redis authentication vertical slice with register, email-or-phone login, JWT access/refresh tokens, frontend integration, security controls, documentation, and tests; exclude verification, password reset, and third-party login.
+dp_1_timestamp: 2026-07-17T02:30:32Z
+dp_2_result: null
+dp_2_timestamp: null
+dp_3_result: null
+dp_3_timestamp: null
+dp_4_result: null
+dp_4_timestamp: null
+dp_5_result: null
+dp_5_timestamp: null
+dp_6_result: null
+dp_6_timestamp: null
+dp_7_result: null
+dp_7_timestamp: null
